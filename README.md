@@ -92,3 +92,7 @@ checkout via `deps.edn`'s `:local/root`; yin.box does not duplicate it.
 - [datomworld-sandbox](https://github.com/cannotkenpute/datomworld-sandbox) — the Replit-style
   Python/Yin IDE whose engine integration and `{facts,jing,space,events,lease,shibi,snapshot}`
   surfaces yin.box extracts and generalizes.
+
+## Contributors
+
+- **cannotkenpute** — author, owner, maintainer
