@@ -1,4 +1,4 @@
-{:paths ["src"]
+{:paths ["src" "resources"]
  :deps {org.clojure/clojure {:mvn/version "1.11.1"}
         ;; The datom.world engine: Yin.VM, Yang Python frontend, dao.* primitives.
         datomworld/datomworld {:local/root "/home/kshen/.gemini/antigravity/scratch/datomworld"}}

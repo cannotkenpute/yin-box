@@ -1,0 +1,32 @@
+;; python.box — the python3:core runtime image (Yin.Box image file).
+;;
+;; An image is an immutable declaration of semantics and dependencies — no
+;; running interpreter, process, memory or granted capability. This file is the
+;; on-disk form of yin.box.runtime.python3.image/core-image; a test pins that
+;; the two stay in sync. The image's identity is the canonical content hash of
+;; these bytes.
+{:yin.box/image-version 1
+
+ :image/type :runtime
+ :image/name "python3"
+ :image/tag "core"
+ :image/version "0.2.1"
+
+ :language
+ {:name :python
+  :major 3
+  :compatibility :subset
+  :reference-version "3.12"}
+
+ :runtime
+ {:engine :yin.vm
+  :semantic-abi "yin-python3-v1"
+  :uast-version 1}
+
+ :compiler
+ {:frontend :yang.python}
+
+ :effects
+ {:required #{:stream/append}}
+
+ :native-extensions false}

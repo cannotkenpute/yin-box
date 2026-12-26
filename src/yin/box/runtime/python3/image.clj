@@ -12,11 +12,19 @@
   Honesty: the reference manifest deliberately omits placeholder content
   hashes (semantics/modules/conformance). Nothing referenced here exists as a
   content-addressed artifact yet, so no fake refs are emitted."
-  (:require [clojure.string :as str]))
+  (:require [clojure.edn :as edn]
+            [clojure.java.io :as io]
+            [clojure.string :as str]))
 
 (def image-version
   "Version of the Python3 image format/manifest shipped by this build."
   "0.2.1")
+
+(def image-file
+  "Classpath path of the python3:core image file. Yin.Box images are `.box`
+  files: a single EDN manifest whose canonical bytes content-address the
+  image. This one is `python.box`."
+  "runtimes/python3/python.box")
 
 (defn- bad!
   "Throw a python3 image validation error with a stable shape."
@@ -134,3 +142,14 @@
     (bad! ":native-extensions must be false" {:value (:native-extensions m)}))
 
   m)
+
+(defn read-image
+  "Read the `python.box` image file from the classpath and return its manifest
+  map, validated. Throws `{:yin.box/error :python3-image}` if the resource is
+  missing or not valid EDN. This is the on-disk form of `core-image`; a test
+  pins that the two stay in sync."
+  []
+  (let [url (io/resource image-file)]
+    (when-not url
+      (bad! (str "image file not on classpath: " image-file) {:file image-file}))
+    (validate-image (edn/read-string (slurp url)))))
