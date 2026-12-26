@@ -1,0 +1,8 @@
+.cpcache/
+.cp_cache/
+target/
+.nrepl-port
+.lsp/
+.clj-kondo/.cache/
+*.jar
+*~

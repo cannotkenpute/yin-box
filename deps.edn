@@ -1,0 +1,11 @@
+{:paths ["src" "test"]
+ :deps {org.clojure/clojure {:mvn/version "1.11.1"}
+        ;; The datom.world engine: Yin.VM, Yang Python frontend, dao.* primitives.
+        datomworld/datomworld {:local/root "/home/kshen/.gemini/antigravity/scratch/datomworld"}}
+ :aliases
+ {:test {:extra-paths ["test"]
+         :extra-deps {io.github.cognitect-labs/test-runner
+                      {:git/tag "v0.5.1" :git/sha "dfb30dd"}}
+         :main-opts ["-m" "cognitect.test-runner"]
+         :exec-fn cognitect.test-runner.api/test}
+  :run {:main-opts ["-m" "yin.box.cli"]}}}
